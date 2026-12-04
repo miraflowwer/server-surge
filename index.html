@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Server Surge | Presenter</title>
+  <link rel="icon" href="assets/icon-scale.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="presenter.css">
+  <script defer src="scenarios.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="shared.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="presenter.js"></script>
+</head>
+<body class="presenter">
+  <header class="console-bar">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-scale.png" alt="">
+      <span>Server Surge</span>
+    </a>
+    <div class="clock-group" aria-label="Session pacing">
+      <time id="session-clock" aria-label="Session time remaining">25:00</time>
+      <span id="pace-hint" class="pace-hint">25 min slot</span>
+      <button type="button" data-control="clock-toggle">Start</button>
+      <button type="button" data-control="clock-reset">Reset</button>
+    </div>
+    <div class="window-tools">
+      <button type="button" id="open-projector" data-control="projector">Open Projector Window</button>
+      <button type="button" data-control="fullscreen">Fullscreen</button>
+      <button type="button" id="mute" data-control="mute" title="Mute audio (M)" aria-pressed="false">Mute <kbd>M</kbd></button>
+    </div>
+  </header>
+
+  <nav id="slide-rail" class="slide-rail" aria-label="Slide progress"></nav>
+
+  <main class="console">
+    <div class="console-head">
+      <h1 id="stage-heading">Presenter Console</h1>
+      <p id="notice" role="status"></p>
+    </div>
+
+    <div class="console-grid">
+      <section id="focus-card" class="focus-card" aria-labelledby="focus-title"></section>
+      <aside class="console-side">
+        <section id="answer-key" class="answer-key" aria-label="Answer key"></section>
+        <section class="score-section" aria-labelledby="score-heading">
+          <div class="score-heading">
+            <h2 id="score-heading">Clusters</h2>
+            <span>Banked | Heat</span>
+          </div>
+          <div id="scores" class="score-list"></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="controls" aria-label="Stage controls">
+      <div id="primary" class="primary"></div>
+      <div id="wave-controls" class="wave-controls"></div>
+    </section>
+
+    <footer id="secondary" class="secondary" aria-label="Utility controls"></footer>
+  </main>
+
+  <dialog id="team-dialog" aria-labelledby="team-heading">
+    <form id="team-form">
+      <h2 id="team-heading">Edit Cluster</h2>
+      <input name="id" type="hidden">
+      <label>Cluster name <input name="name" required maxlength="18" autocomplete="off"></label>
+      <label>Banked score <input name="score" required type="number" min="0" max="99999" step="1"></label>
+      <label>Current Heat (0 to 100%) <input name="heat" required type="number" min="0" max="100" step="5"></label>
+      <label class="checkbox-row">
+        <input name="eliminated" type="checkbox">
+        <span>Eliminated (OUT)</span>
+      </label>
+      <div class="dialog-buttons">
+        <button type="button" data-control="cancel-team">Cancel</button>
+        <button type="submit" class="hot orange">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-detail"></p>
+      <div class="dialog-buttons">
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="confirm" class="hot crimson" id="confirm-button"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

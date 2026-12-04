@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Server Surge | Projector</title>
+  <link rel="icon" href="assets/icon-scale.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="projector.css">
+  <script defer src="shared.js"></script>
+  <script defer src="projector.js"></script>
+</head>
+<body class="projector">
+  <main id="stage" class="stage" data-theme="launch" aria-label="Server Surge projector">
+    <div id="bg-layer" class="bg-layer" aria-hidden="true">
+      <div class="bg-pattern"></div>
+      <div class="bg-vignette"></div>
+    </div>
+    <div id="screen-current" class="screen-layer current"></div>
+    <div id="shutter" class="shutter" aria-hidden="true">
+      <span class="band band-1"></span>
+      <span class="band band-2"></span>
+      <span class="band band-3"></span>
+    </div>
+    <div id="curtains" class="curtains" data-state="hidden" aria-hidden="true">
+      <div class="curtain-panel left"></div>
+      <div class="curtain-panel right"></div>
+      <div class="curtain-emblem">
+        <img src="assets/crown.png" alt="" class="sprite curtain-crown">
+        <h2>FINAL LEADERBOARD</h2>
+        <p>CyberSecureU 2026</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
